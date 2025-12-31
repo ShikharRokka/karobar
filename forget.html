@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forgot Password | E-Karobar</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0e4a7b, #1ca9c9);
+            height: 100vh;
+        }
+        body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+
+    background: 
+        linear-gradient(
+            rgba(14, 74, 123, 0.55),
+            rgba(14, 74, 123, 0.55)
+        ),
+        url("unnamed.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+        /* NAVBAR */
+        .navbar {
+            background: white;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+        }
+
+        .navbar img {
+            height: 45px;
+            margin-right: 10px;
+        }
+
+        .navbar span {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0e4a7b;
+        }
+
+        /* BOX */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 80px);
+        }
+
+        .box {
+            width: 420px;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0e4a7b;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px 0;
+            border-radius: 8px;
+            border: 1px solid #bbb;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #1ca9c9;
+            border: none;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0e6f8a;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        a {
+            color: #0e4a7b;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <img src="logo.png.jpg">
+    <span>E-Karobar</span>
+</div>
+
+<div class="container">
+    <div class="box">
+
+        <h2>Forgot Password</h2>
+
+        <!-- STEP 1 -->
+        <div id="step1">
+            <label>Email or Phone Number:</label>
+            <input type="text" id="identifier" required>
+            <button onclick="sendOTP()">Send OTP</button>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step2" class="hidden">
+            <label>Enter OTP:</label>
+            <input type="text" id="otpInput" required>
+            <button onclick="verifyOTP()">Verify OTP</button>
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="step3" class="hidden">
+            <label>New Password:</label>
+            <input type="password" id="newPass">
+
+            <label>Confirm Password:</label>
+            <input type="password" id="confirmPass">
+
+            <button onclick="resetPassword()">Reset Password</button>
+        </div>
+
+        <p>
+            <a href="login.html">Back to Login</a>
+        </p>
+
+    </div>
+</div>
+
+<script>
+let generatedOTP = "";
+let userId = "";
+
+function sendOTP() {
+    userId = document.getElementById("identifier").value;
+    if (userId === "") {
+        alert("Please enter email or phone!");
+        return;
+    }
+
+    generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+
+    alert("Your OTP is: " + generatedOTP); // Demo OTP
+
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+}
+
+function verifyOTP() {
+    let otp = document.getElementById("otpInput").value;
+    if (otp === generatedOTP) {
+        alert("OTP Verified!");
+        document.getElementById("step2").classList.add("hidden");
+        document.getElementById("step3").classList.remove("hidden");
+    } else {
+        alert("Invalid OTP!");
+    }
+}
+
+function resetPassword() {
+    let newPass = document.getElementById("newPass").value;
+    let confirmPass = document.getElementById("confirmPass").value;
+
+    if (newPass !== confirmPass) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let found = false;
+
+    users.forEach(user => {
+        if (user.email === userId || user.phone === userId) {
+            user.password = newPass;
+            found = true;
+        }
+    });
+
+    if (!found) {
+        alert("User not found!");
+        return;
+    }
+
+    localStorage.setItem("users", JSON.stringify(users));
+    alert("Password reset successful!");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
